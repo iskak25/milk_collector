@@ -1,0 +1,31 @@
+Настройка входа через Google
+============================
+
+1. Создайте проект на https://console.firebase.google.com
+
+2. Authentication → Sign-in method → включите Google
+
+3. Установите FlutterFire CLI:
+   dart pub global activate flutterfire_cli
+
+4. В папке milk_collector выполните:
+   flutterfire configure
+
+   Это создаст lib/firebase_options.dart и google-services.json
+
+5. В firebase_options.dart установите:
+   static const bool isConfigured = true;
+
+6. Android: файл android/app/google-services.json появится автоматически
+
+7. SHA-1 для Android (для отладки):
+   cd android && ./gradlew signingReport
+   Добавьте SHA-1 в Firebase → Project settings → Your apps
+
+8. Пересоберите приложение:
+   flutter clean
+   flutter pub get
+   flutter run
+
+Демо-вход collector/1234 работает без интернета.
+Google-вход требует интернет и настройки Firebase.
